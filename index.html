@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A New Index — Mario Alemi</title>
+  <meta name="description" content="A New Index — Mario Alemi: building a tech index from working knowledge and AI-assisted primary research, option-implied baselines, and logarithmic capital growth.">
+  <meta property="og:title" content="A New Index — Mario Alemi">
+  <meta property="og:description" content="Instead of looking for short-term information asymmetries, we build a tech index based on our working knowledge and research capabilities. AI agents do the hard work; humans provide guiding principles and control.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="utility-bar">
+    <button id="toc-toggle" class="utility-btn" type="button" aria-expanded="false" aria-controls="toc">Contents</button>
+    <button id="theme-toggle" class="utility-btn" type="button" aria-label="Toggle color theme">◐</button>
+  </div>
+
+  <header class="cover" id="top">
+    <p class="cover-kicker">Mario Alemi &middot; Investment Strategy for a Proprietary Fund</p>
+
+    <div class="cover-center">
+      <h1>A New Index</h1>
+      <p class="cover-lead">Instead of looking for short-term information asymmetries, we build a tech index based on our working knowledge and research capabilities. AI agents do the hard work; humans provide guiding principles and control.</p>
+      <p class="cover-thesis"><strong>Without better information than the market, you either hold risk-free cash or, if you accept market risk for the equity premium, hold a passive index.</strong> Weights depart from that index only when research shows an edge larger than trading costs and taxes.</p>
+    </div>
+
+    <div>
+      <dl class="cover-meta">
+        <div>
+          <dt>01 / Holdings</dt>
+          <dd>Shares of real businesses and risk-free cash. No borrowed money, no shorting.</dd>
+        </div>
+        <div>
+          <dt>02 / Sizing &amp; Proof</dt>
+          <dd>Option prices measure consensus; forecasts are scored out of sample, and returns plus return-per-volatility are tracked against an equal-cash-flow Nasdaq ETF.</dd>
+        </div>
+        <div>
+          <dt>03 / Scope</dt>
+          <dd>A research showcase for a live proprietary fund managed by Mario Alemi. Closed to outside investors; live returns stay private, though serious readers may get in touch.</dd>
+        </div>
+      </dl>
+    </div>
+  </header>
+
+  <div class="monograph">
+    <nav id="toc" aria-label="Table of contents">
+      <p class="toc-heading">Contents</p>
+      <ul>
+        <li><a href="#overview">Preface</a></li>
+        <li>
+          <a href="#part-1">I. First Principles</a>
+          <ul>
+            <li><a href="#beyond-metaphor">Measuring Disagreement</a></li>
+            <li><a href="#second-principle">When Information Pays</a></li>
+            <li><a href="#operating-regimes">Two Ways to Invest</a></li>
+            <li><a href="#index-numeraire">Index &amp; Cash</a></li>
+            <li><a href="#state-prices">Option Prices &amp; Zero Risk</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="#part-2">II. Distributions</a>
+          <ul>
+            <li><a href="#lognormal-mixtures">Fat Tails &amp; Options</a></li>
+            <li><a href="#copulas-dependence">When Stocks Move Together</a></li>
+            <li><a href="#horizon-ergodicity">One Timeline &amp; Logarithms</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="#part-3">III. Research &amp; Views</a>
+          <ul>
+            <li><a href="#primary-research">Balance Sheets, Not Rumors</a></li>
+            <li><a href="#reliability-mixture">Track-Record Accuracy</a></li>
+            <li><a href="#view-anatomy">Filings to Numbers</a></li>
+            <li><a href="#total-covariance">Splitting Uncertainty</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="#part-4">IV. Index to Fund</a>
+          <ul>
+            <li><a href="#inverse-kelly">When the Index Wins</a></li>
+            <li><a href="#prior-pb">The Benchmark Prior</a></li>
+            <li><a href="#bl-vs-kelly">Black–Litterman vs. Kelly</a></li>
+            <li><a href="#generative-update">Updating Probabilities</a></li>
+            <li><a href="#kl-projection">The Information Ceiling</a></li>
+            <li><a href="#horizon-mapping">Different Timelines</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="#part-5">V. Portfolio &amp; Exits</a>
+          <ul>
+            <li><a href="#simplex-sizing">Choosing Weights</a></li>
+            <li><a href="#scenario-calibration">Honest Scenarios</a></li>
+            <li><a href="#active-cash">Cash &amp; Uncertainty</a></li>
+            <li><a href="#activation-barrier">Trading Costs</a></li>
+            <li><a href="#tax-deferral">Taxes &amp; Waiting</a></li>
+            <li><a href="#stop-loss-rejection">Why No Stop-Losses</a></li>
+            <li><a href="#instrument-boundaries">Portfolio Limits</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="#part-6">VI. Testing &amp; Reference</a>
+          <ul>
+            <li><a href="#validation-gate">Four Tests</a></li>
+            <li><a href="#scoring-rules">Grading Forecasts</a></li>
+            <li><a href="#open-questions">Open Questions</a></li>
+            <li><a href="#glossary">Symbols</a></li>
+            <li><a href="#references">References</a></li>
+            <li><a href="#notice">Notice</a></li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+
+    <main id="content">
+      <section id="overview">
+        <div class="part-intro">
+          <h2 data-prefix="Preface">The Strategy in Brief<a class="permalink" href="#overview" aria-label="Permalink to Preface">#</a></h2>
+          <p>First comes a passive index weighted by company size. Capital moves away from that index only when research shows something the market has not priced in.</p>
+        </div>
+        <aside class="principle">
+          <span class="principle-label">Preface &middot; Why This Exists</span>
+          <p><strong>Anyone reading this page should walk away with four simple truths:</strong></p>
+        </aside>
+        <ol>
+          <li><strong>Without serious market study, active trading loses like playing against a casino house.</strong> Buying and selling at random pits you directly against world-class hedge funds, while trading costs and taxes take a cut whenever you happen not to lose. Buying a broad ETF and holding it beats almost everyone. The economist Paul Samuelson (1974) challenged professional managers to prove otherwise and argued that most could not.</li>
+          <li><strong>No fund compounds at 10x a year.</strong> Even the greatest track records in market history (roughly 20% annually over six decades at Berkshire Hathaway, 25% to 32% net at Tiger Management, and about 39% net or 66% gross at Renaissance’s Medallion Fund, backed by multimillion-dollar research infrastructure) sit nowhere near 10x a year. They made history; nobody joins them by trading on impulse.</li>
+          <li><strong>The business comes first, the math second.</strong> Claude Shannon, the founder of information theory and a successful investor for decades, concluded that the people running a company and the product they sell matter more than the equations (Liversidge, 1987). Here, math decides how much to own; it cannot make a company good.</li>
+          <li><strong>Measurement is everything, because this is an intellectual challenge rather than a recipe to get rich.</strong> If you enjoy building models and studying how companies and economies work, modern AI makes it possible to run on roughly $1,000 a month a volume of primary research that once required an institutional fund. Whether that effort beats a passive ETF is judged in cold numbers on the live book, never taken on faith.</li>
+        </ol>
+        <p>Every position starts from primary filings (audited accounts, balance sheets, debt schedules, and prospectuses). An extended research memory gathers and analyzes dozens of independent daily sources, including specialist publications, global press, central banks, and multilateral agencies such as <em>The Wall Street Journal</em>, <em>The Economist</em>, the Federal Reserve, European central banks, the IMF, and the World Bank. Option prices show what consensus already expects, avoiding paying twice for known news.</p>
+        <p>Under market pricing, every portfolio shares cash’s expected return, so swings hurt compounding and cash wins without an edge. Inside a stock mandate, having no view leaves the portfolio holding the index. Wider uncertainty moves capital to cash; falling prices alone never trigger a sale.</p>
+        <p>No estimate is taken on faith. Active theses are timestamped before outcomes, graded out of sample with log scores against the index and a public-data model, and shrunk toward the index until settled results prove an after-cost edge (<a href="#validation-gate">Part VI</a>). Realized returns and return per unit of volatility are tracked against an identical-cash-flow Nasdaq ETF.</p>
+        <p>This website is a public showcase of the research, not a pitch for capital. The portfolio runs live and its returns are measured continuously, but performance figures are kept private by choice because no outside money is accepted. The framework is published purely as food for thought; anyone interested in discussing the research or the live results is welcome to write via <a href="https://www.marioalemi.com" rel="noopener">marioalemi.com</a>.</p>
+      </section>
+
+      <!-- PART I -->
+      <section id="part-1">
+        <div class="part-intro">
+          <h2 data-prefix="Part I">Information, Risk &amp; Market Prices<a class="permalink" href="#part-1" aria-label="Permalink to Part I">#</a></h2>
+          <p>This part defines the basic quantities: how disagreement between two probability forecasts is measured, what market option prices reveal, and why cash wins when an investor knows no more than the market.</p>
+        </div>
+
+        <section id="beyond-metaphor">
+          <h3 data-prefix="§ 1.1 · First Principles">Measuring How Two Forecasts Disagree<a class="permalink" href="#beyond-metaphor" aria-label="Permalink to Measuring Disagreement">#</a></h3>
+          <p>Price volatility is not thermodynamic entropy, and markets are not gases at a fixed temperature. Volatility measures how widely returns spread; entropy counts hidden states of an isolated system.</p>
+          <p>Instead, we measure how much a forecast <math><mi>P</mi></math> disagrees with a baseline <math><msub><mi>P</mi><mi>B</mi></msub></math> using Kullback–Leibler (KL) divergence, in natural-log units (<em>nats</em>):</p>
+          <div class="eq-block">
+            <div class="eq-body">
+              <math display="block">
+                <mrow>
+                  <msub><mi>D</mi><mi>KL</mi></msub>
+                  <mrow><mo>(</mo><mi>P</mi><mo stretchy="false">‖</mo><msub><mi>P</mi><mi>B</mi></msub><mo>)</mo></mrow>
+                  <mo>=</mo>
+                  <munder><mo>∑</mo><mi>s</mi></munder>
+                  <mrow><mi>P</mi><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow></mrow>
+                  <mspace width="0.14em"/>
+                  <mi>ln</mi>
+                  <mfrac>
+                    <mrow><mi>P</mi><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow></mrow>
+                    <mrow><msub><mi>P</mi><mi>B</mi></msub><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow></mrow>
+                  </mfrac>
+                  <mo>≥</mo>
+                  <mn>0</mn>
+                  <mo>.</mo>
+                </mrow>
+              </math>
+            </div>
+            <span class="eq-num">(1)</span>
+          </div>
+          <p>The sum runs over future scenarios <math><mi>s</mi></math> (continuous curves replace the sum with an integral). It equals zero only when <math><mi>P</mi></math> and <math><msub><mi>P</mi><mi>B</mi></msub></math> agree everywhere. Like Maxwell’s demon, gain depends on what the observer knows. Drift is trend, volatility is leftover spread, and work is extra compounded growth after costs.</p>
+        </section>
+
+        <section id="second-principle">
+          <h3 data-prefix="§ 1.2 · First Principles">When Information Pays for Its Costs<a class="permalink" href="#second-principle" aria-label="Permalink to When Information Pays">#</a></h3>
+          <p>Active investing creates value from information only when the extra compounded growth beats all research, trading, and tax costs. This monograph treats that claim as a testable hypothesis checked against two separate baselines.</p>
+          <aside class="proposition">
+            <div class="prop-header">
+              <span>Hypothesis 1 &middot; The Financial Second Principle</span>
+              <span class="prop-tag">Testable Empirical Claim</span>
+            </div>
+            <p>Active allocation earns a repeatable edge from research only if net log-wealth growth from <math><mi>P</mi></math> beats all trading, tax, and research costs against both the index prior <math><msub><mi>P</mi><mi>B</mi></msub></math> and a public-data forecast <math><msub><mi>P</mi><mn>0</mn></msub></math>.</p>
+            <p class="prop-proof"><strong>Scope.</strong> This tests the whole program (Part VI), separate from the single-trade barrier <math><mi>Δ</mi><mi>g</mi><mrow><mo>(</mo><mi>w</mi><mo stretchy="false">∣</mo><mi>h</mi><mo>)</mo></mrow><mo>&gt;</mo><mn>0</mn></math> (Part V). Ordinary market risk premia can still pay a passive holder with no extra information.</p>
+          </aside>
+        </section>
+
+        <section id="operating-regimes">
+          <h3 data-prefix="§ 1.3 · First Principles">Owning Businesses vs. Hedging Volatility<a class="permalink" href="#operating-regimes" aria-label="Permalink to Two Ways to Invest">#</a></h3>
+          <p>Economies tend to grow over decades, though single companies still fail. One style hedges out market direction to trade volatility (market-neutral, like Thorp). The other owns businesses directly and accepts economic swings (long-only), with no debt or shorting.</p>
+          <div class="table-wrap">
+            <p class="table-caption">Table 1 &middot; Two Ways to Invest</p>
+            <table class="mono-table">
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>Market-Neutral (Delta-Hedged)</th>
+                  <th>Direct Ownership (Long-Only)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Market exposure</strong></td>
+                  <td>Hedged continuously to isolate volatility mispricing</td>
+                  <td>Direct ownership of real businesses and their cash flows</td>
+                </tr>
+                <tr>
+                  <td><strong>Tradition</strong></td>
+                  <td>Thorp-style statistical arbitrage</td>
+                  <td>Graham-style investing guided by probability theory</td>
+                </tr>
+                <tr>
+                  <td><strong>Debt &amp; shorting</strong></td>
+                  <td>Usually uses leverage and short stock positions</td>
+                  <td>No leverage, no short selling, no uncovered option sales</td>
+                </tr>
+                <tr>
+                  <td><strong>Role of options</strong></td>
+                  <td>Main tool used to trade and hedge</td>
+                  <td>Used only to read what the market expects</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>This fund takes the second path. Avoiding debt and short sales protects long-term compounding during severe market drops.</p>
+        </section>
+
+        <section id="index-numeraire">
+          <h3 data-prefix="§ 1.4 · First Principles">The Benchmark Index &amp; Risk-Free Cash<a class="permalink" href="#index-numeraire" aria-label="Permalink to Index and Cash">#</a></h3>
+          <p>Picking the <math><mi>N</mi></math> companies is already an active choice. The math here measures weight choices among those <math><mi>N</mi></math> companies plus cash; judging the list itself needs an external benchmark. In practice, that benchmark is a passive Nasdaq ETF receiving identical cash flows on identical dates, comparing total return and return per unit of volatility.</p>
+          <p>Let <math><msub><mi>S</mi><mrow><mi>i</mi><mo>,</mo><mn>0</mn></mrow></msub></math> be today’s share price, <math><msub><mi>n</mi><mi>i</mi></msub></math> the share count, and <math><msub><mi>R</mi><mi>i</mi></msub></math> stock <math><mi>i</mi></math>’s gross return at horizon <math><mi>H</mi></math> (with dividends). Cash (index <math><mn>0</mn></math>) pays <math><msub><mi>R</mi><mn>0</mn></msub><mo>=</mo><msub><mi>R</mi><mi>f</mi></msub><mo>=</mo><mn>1</mn><mo>/</mo><mi>D</mi><mrow><mo>(</mo><mn>0</mn><mo>,</mo><mi>H</mi><mo>)</mo></mrow></math>. Each stock’s index weight <math><msub><mi>b</mi><mi>i</mi></msub></math> is its market-value share (<math><msub><mi>b</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></math>).</p>
+          <p>The passive index returns <math><mi>B</mi><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><msub><mi>b</mi><mi>i</mi></msub><msub><mi>R</mi><mi>i</mi></msub></math>, and any portfolio with weights <math><mi>w</mi></math> returns <math><msub><mi>W</mi><mi>w</mi></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mi>N</mi></munderover><msub><mi>w</mi><mi>i</mi></msub><msub><mi>R</mi><mi>i</mi></msub></math>. A cap-weighted index tracks changing prices with zero trading. Often, doing nothing is the best move even after new facts arrive.</p>
+        </section>
+
+        <section id="state-prices">
+          <h3 data-prefix="§ 1.5 · First Principles">What Option Prices Reveal &mdash; and the Zero-Risk Rule<a class="permalink" href="#state-prices" aria-label="Permalink to Option Prices and Zero Risk">#</a></h3>
+          <aside class="principle">
+            <span class="principle-label">Principle I &middot; Options as a Thermometer</span>
+            <p><strong>Option prices are read to measure what the crowd already expects, never to gamble on derivatives.</strong> Option quotes put real money behind every price level, showing which scenarios are already priced in before buying a share.</p>
+          </aside>
+          <p>A European call at strike <math><mi>K</mi></math> pays <math><msup><mrow><mo>(</mo><msub><mi>S</mi><mrow><mi>i</mi><mo>,</mo><mi>H</mi></mrow></msub><mo>−</mo><mi>K</mi><mo>)</mo></mrow><mo>+</mo></msup></math> at <math><mi>H</mi></math>. Under market pricing <math><mi>Q</mi></math>, every asset has expected return <math><msub><mi>E</mi><mi>Q</mi></msub><mrow><mo>[</mo><msub><mi>R</mi><mi>i</mi></msub><mo>]</mo></mrow><mo>=</mo><msub><mi>R</mi><mi>f</mi></msub></math>. By Breeden and Litzenberger (1978), how sharply call prices curve across strikes gives the market-implied probability density <math><msub><mi>q</mi><mi>i</mi></msub><mrow><mo>(</mo><mi>K</mi><mo>)</mo></mrow></math>:</p>
+          <div class="eq-block">
+            <div class="eq-body">
+              <math display="block">
+                <mrow>
+                  <mrow><msub><mi>q</mi><mi>i</mi></msub><mrow><mo>(</mo><mi>K</mi><mo>)</mo></mrow></mrow>
+                  <mo>=</mo>
+                  <mfrac><mn>1</mn><mrow><mi>D</mi><mrow><mo>(</mo><mn>0</mn><mo>,</mo><mi>H</mi><mo>)</mo></mrow></mrow></mfrac>
+                  <mfrac>
+                    <mrow><msup><mo>∂</mo><mn>2</mn></msup><msub><mi>C</mi><mi>i</mi></msub><mrow><mo>(</mo><mi>K</mi><mo>,</mo><mi>H</mi><mo>)</mo></mrow></mrow>
+                    <mrow><mo>∂</mo><msup><mi>K</mi><mn>2</mn></msup></mrow>
+                  </mfrac>
+                  <mo>.</mo>
+                </mrow>
+              </math>
+            </div>
+            <span class="eq-num">(2)</span>
+          </div>
+          <p>The slope across strikes gives the implied chance of finishing above <math><mi>K</mi></math>. Its mean is the forward price, not the median, and options never reveal share counts <math><msub><mi>n</mi><mi>i</mi></msub></math>.</p>
+
+          <aside class="proposition">
+            <div class="prop-header">
+              <span>Proposition 1 &middot; The Zero-Risk Rule</span>
+              <span class="prop-tag">Pricing Law <math><mi>Q</mi></math></span>
+            </div>
+            <p><strong>With no edge over market prices, 100% risk-free cash is optimal.</strong> Every funded portfolio satisfies <math><msub><mi>E</mi><mi>Q</mi></msub><mrow><mo>[</mo><msub><mi>W</mi><mi>w</mi></msub><mo>]</mo></mrow><mo>=</mo><msub><mi>R</mi><mi>f</mi></msub></math>. Because <math><mi>ln</mi><mi>x</mi></math> bends downward (Jensen’s inequality), any swing lowers log-growth:</p>
+            <div class="eq-block">
+              <div class="eq-body">
+                <math display="block">
+                  <mrow>
+                    <msub><mi>E</mi><mi>Q</mi></msub>
+                    <mrow><mo>[</mo><mi>ln</mi><msub><mi>W</mi><mi>w</mi></msub><mo>]</mo></mrow>
+                    <mo>≤</mo>
+                    <mi>ln</mi><msub><mi>E</mi><mi>Q</mi></msub>
+                    <mrow><mo>[</mo><msub><mi>W</mi><mi>w</mi></msub><mo>]</mo></mrow>
+                    <mo>=</mo>
+                    <mi>ln</mi><msub><mi>R</mi><mi>f</mi></msub>
+                    <mo>.</mo>
+                  </mrow>
+                </math>
+              </div>
+              <span class="eq-num">(3)</span>
+            </div>
+            <p>Equality holds only when <math><msub><mi>W</mi><mi>w</mi></msub><mo>=</mo><msub><mi>R</mi><mi>f</mi></msub></math> in every scenario, meaning 100% risk-free cash. Owning stocks therefore requires a clear premise: a positive real-world equity premium under <math><msub><mi>P</mi><mi>true</mi></msub></math>, or the benchmark prior <math><msub><mi>P</mi><mi>B</mi></msub></math> (Part IV), which holds index <math><mi>b</mi></math> with zero company views.</p>
+          </aside>
+
+          <p>A dollar paid during a crash costs more today than a dollar paid during a boom. That crash-insurance premium shifts <math><mi>Q</mi></math> away from real-world probabilities <math><msub><mi>P</mi><mi>true</mi></msub></math>. Option prices alone cannot separate the two (Borovička, Hansen, and Scheinkman, 2016). We therefore keep four probability laws separate:</p>
+
+          <div class="table-wrap">
+            <p class="table-caption">Table 2 &middot; Four Probability Laws Kept Separate</p>
+            <table class="mono-table">
+              <thead>
+                <tr>
+                  <th>Law</th>
+                  <th>What It Is</th>
+                  <th>Role in the Strategy</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="sym"><math><mi>Q</mi></math></td>
+                  <td>Market pricing law read from option quotes</td>
+                  <td>Matches option prices (<math><msub><mi>E</mi><mi>Q</mi></msub><mrow><mo>[</mo><msub><mi>R</mi><mi>i</mi></msub><mo>]</mo></mrow><mo>=</mo><msub><mi>R</mi><mi>f</mi></msub></math>); chooses 100% cash</td>
+                </tr>
+                <tr>
+                  <td class="sym"><math><msub><mi>P</mi><mi>true</mi></msub></math></td>
+                  <td>Unknown real-world law of future outcomes</td>
+                  <td>Linked to <math><mi>Q</mi></math> through crash-insurance risk premia; decides realized results</td>
+                </tr>
+                <tr>
+                  <td class="sym"><math><msub><mi>P</mi><mi>B</mi></msub></math></td>
+                  <td>Benchmark prior <math><msub><mi>P</mi><mi>B</mi></msub><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mo>=</mo><mrow><mo>[</mo><mi>B</mi><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mo>/</mo><msub><mi>R</mi><mi>f</mi></msub><mo>]</mo></mrow><mspace width="0.12em"/><mi>Q</mi><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow></math></td>
+                  <td>Makes holding the passive index <math><mi>b</mi></math> optimal with zero views</td>
+                </tr>
+                <tr>
+                  <td class="sym"><math><msub><mi>P</mi><mn>0</mn></msub></math></td>
+                  <td>Best forecast built from public data alone</td>
+                  <td>Tests whether active research adds value beyond public models</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Until a calibrated <math><msub><mi>P</mi><mn>0</mn></msub></math> is ready, <math><msub><mi>P</mi><mi>B</mi></msub></math> acts as a temporary reference. Beating <math><msub><mi>P</mi><mi>B</mi></msub></math> alone could mean fixing a flaw in the prior rather than finding real insight.</p>
+        </section>
+      </section>
+
+      <!-- PART II -->
+      <section id="part-2">
+        <div class="part-intro">
+          <h2 data-prefix="Part II">Probability Distributions &amp; Correlations<a class="permalink" href="#part-2" aria-label="Permalink to Part II">#</a></h2>
+          <p>An average return and a standard deviation hide crashes and surges. This part builds full probability curves from option prices, models how stocks fall together, and explains why compounding uses logarithms.</p>
+        </div>
+
+        <section id="lognormal-mixtures">
+          <h3 data-prefix="§ 2.1 · Distributions">Reading Fat Tails from Option Prices<a class="permalink" href="#lognormal-mixtures" aria-label="Permalink to Fat Tails and Options">#</a></h3>
+          <p>A single bell curve understates crashes and surges. For each stock, we fit liquid calls and puts across strikes and maturities, adjusting for dividends, rates, and early exercise. A weighted mix of lognormal curves captures fat tails while matching the stock’s forward price.</p>
+          <p>Fitted curves stay inside bid–ask quotes and obey no-arbitrage bounds across strikes and maturities. Expected dividends enter <math><msub><mi>R</mi><mi>i</mi></msub></math>, keeping <math><msub><mi>E</mi><mi>Q</mi></msub><mrow><mo>[</mo><msub><mi>R</mi><mi>i</mi></msub><mo>]</mo></mrow><mo>=</mo><msub><mi>R</mi><mi>f</mi></msub></math>.</p>
+          <p>Lognormal mixtures keep expected dollar prices finite, unlike unbounded power-law tails. Bankruptcy takes an explicit probability at zero, thin option wings are flagged as assumptions, and names without liquid option chains fall back to conservative historical baselines rather than noisy quotes.</p>
+        </section>
+
+        <section id="copulas-dependence">
+          <h3 data-prefix="§ 2.2 · Distributions">When Companies Fall Together<a class="permalink" href="#copulas-dependence" aria-label="Permalink to When Stocks Move Together">#</a></h3>
+          <p>Single-stock odds do not show whether two stocks crash together. If two shares each return <math><mn>0.8</mn></math> or <math><mn>1.2</mn></math> with equal odds, a 50/50 split is risky when they move together and risk-free when they move opposite.</p>
+          <p>We link single-stock curves through a shared correlation structure (a copula) calibrated to historical rank co-movement. Index or basket options discipline this assumption when available. Heavy-tailed crash models are tested out of sample.</p>
+        </section>
+
+        <section id="horizon-ergodicity">
+          <h3 data-prefix="§ 2.3 · Distributions">One Timeline: Why Compounding Uses Logarithms<a class="permalink" href="#horizon-ergodicity" aria-label="Permalink to One Timeline and Logarithms">#</a></h3>
+          <p>Suppose ten investors take a bet where nine go broke and one makes 20x. The group average looks great, yet nine people are wiped out. One investor lives one timeline: losing 50% requires +100% just to break even.</p>
+          <p>Because wealth multiplies over time, maximizing <math><mi>E</mi><mrow><mo>[</mo><mi>ln</mi><msub><mi>W</mi><mi>w</mi></msub><mo>]</mo></mrow></math> turns multi-period products into sums along one timeline (Kelly, 1956). Real economies shift regimes, so infinite-horizon limits are never assumed. Maximizing expected log-wealth at <math><mi>H</mi></math> prices multiplicative loss honestly. Option curves at two dates never fix the path between them.</p>
+        </section>
+      </section>
+
+      <!-- PART III -->
+      <section id="part-3">
+        <div class="part-intro">
+          <h2 data-prefix="Part III">Fundamental Research &amp; Forming a View<a class="permalink" href="#part-3" aria-label="Permalink to Part III">#</a></h2>
+          <p>Good math needs sound inputs. This part explains where fundamental research can diverge from consensus, how primary filings translate into calibrated probabilities, how forecast accuracy is tested against a real track record, and how to avoid counting the same uncertainty twice.</p>
+        </div>
+
+        <section id="primary-research">
+          <h3 data-prefix="§ 3.1 · Research &amp; Views">Reading Balance Sheets, Not Rumors<a class="permalink" href="#primary-research" aria-label="Permalink to Balance Sheets, Not Rumors">#</a></h3>
+          <aside class="principle">
+            <span class="principle-label">Principle II &middot; Investment, Not Speculation</span>
+            <p><strong>A share is part ownership in a real business, not a lottery ticket.</strong> Following Benjamin Graham (1949), every view comes from primary records: audited accounts, balance sheets, debt maturities, IPO and offering prospectuses, regulatory filings, and unit economics. Never from rumors or price momentum.</p>
+          </aside>
+          <p><strong>It is easier to pick companies that will succeed over years than to predict share prices over weeks.</strong> Shannon reached this view as an investor, and it guides the research here. Short-term moves carry far more randomness and often follow events nobody can foresee. Research therefore starts with the company: its earnings, the people who run it, and the future of its product.</p>
+          <p>Filings settle the accounts, but judging people and products is partly qualitative. That judgment is written down with its reasons and the facts behind it, and any forecast it shapes is graded against outcomes like every other.</p>
+          <p>Thousands of analysts read public filings, so reading alone creates no edge. Divergence comes from three choices: holding proprietary capital over years without quarterly career pressure, cross-checking debt covenants and physical bottlenecks across suppliers, customers, and rivals, and abstaining on most companies. When filings add nothing beyond market prices, holding the index costs nothing.</p>
+          <p>An extended research memory gathers and analyzes dozens of independent daily sources across regulatory filings, specialist publications, global press, central banks, and multilateral institutions, such as <em>The Wall Street Journal</em>, <em>The Economist</em>, the Federal Reserve, European central banks, the IMF, and the World Bank. Specialized AI agents cross-check sources and test contrary cases; accounting checks, economic judgment, and final probabilities stay human-led. Every factual claim must trace to cited primary text, and timestamped out-of-sample log scores punish ungrounded narratives automatically.</p>
+          <p>Volatility shows up in short samples, while separating a small average edge from noise takes years. Unchecked optimizers load up on lucky forecast errors: high expected returns, low risk estimates, or hidden shared risks. Any large weight requires checking all three.</p>
+        </section>
+
+        <section id="reliability-mixture">
+          <h3 data-prefix="§ 3.2 · Research &amp; Views">Event Odds vs. Track-Record Accuracy<a class="permalink" href="#reliability-mixture" aria-label="Permalink to Track-Record Accuracy">#</a></h3>
+          <p>A 30% chance that a plant opens on time describes the business, not weak research. Sizing must see the full joint distribution at once; optimizing scenarios separately and averaging weights gives the wrong portfolio.</p>
+          <p>Rather than cutting all weights with half-Kelly (which breaks the zero-view index), forecast reliability is tested with one optional mixture weight <math><mi>c</mi></math>:</p>
+          <div class="eq-block">
+            <div class="eq-body">
+              <math display="block">
+                <mrow>
+                  <mrow><msub><mi>P</mi><mi>c</mi></msub><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow></mrow>
+                  <mo>=</mo>
+                  <mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>c</mi><mo>)</mo></mrow><mrow><msub><mi>P</mi><mi>B</mi></msub><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow></mrow>
+                  <mo>+</mo>
+                  <mi>c</mi><mrow><msub><mi>P</mi><mi>gen</mi></msub><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow></mrow>
+                  <mo>,</mo><mspace width="1.3em"/>
+                  <mn>0</mn><mo>≤</mo><mi>c</mi><mo>≤</mo><mn>1</mn><mo>.</mo>
+                </mrow>
+              </math>
+            </div>
+            <span class="eq-num">(4)</span>
+          </div>
+          <p>Linear blending guarantees that every baseline scenario keeps at least fraction <math><mn>1</mn><mo>−</mo><mi>c</mi></math> of its original weight. At <math><mi>c</mi><mo>=</mo><mn>1</mn></math> the update <math><msub><mi>P</mi><mi>gen</mi></msub></math> stands untouched; at <math><mi>c</mi><mo>=</mo><mn>0</mn></math> the portfolio holds the index. A weight <math><mi>c</mi><mo>&lt;</mo><mn>1</mn></math> enters only when settled outcomes prove it improves out-of-sample scores. Let <math><mi>P</mi></math> denote the final decision law.</p>
+        </section>
+
+        <section id="view-anatomy">
+          <h3 data-prefix="§ 3.3 · Research &amp; Views">From Filings to Numbers: What a View States<a class="permalink" href="#view-anatomy" aria-label="Permalink to Filings to Numbers">#</a></h3>
+          <p>Before changing a weight, a written thesis records its date, its native horizon <math><mi>T</mi></math>, the companies affected, and the real-world fact that will prove it right or wrong:</p>
+          <div class="table-wrap">
+            <p class="table-caption">Table 3 &middot; Five Parts of a Research View</p>
+            <table class="mono-table">
+              <thead>
+                <tr>
+                  <th>Question</th>
+                  <th>What the Thesis Specifies</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>What changes?</strong></td>
+                  <td>Branch odds, expected price level, spread, or correlation</td>
+                </tr>
+                <tr>
+                  <td><strong>Compared to what?</strong></td>
+                  <td>Market baseline on the same date, dividends, and horizon <math><mi>T</mi></math></td>
+                </tr>
+                <tr>
+                  <td><strong>What happens together?</strong></td>
+                  <td>Shared industry forces versus single-company events</td>
+                </tr>
+                <tr>
+                  <td><strong>When does price react?</strong></td>
+                  <td>Slowly over time, on an event date, or ahead of the event</td>
+                </tr>
+                <tr>
+                  <td><strong>What stays uncertain?</strong></td>
+                  <td>Branch probabilities and remaining uncertainty inside each branch</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>A log-median shift is <math><mi>δ</mi><mo>=</mo><mi>ln</mi><mrow><mo>(</mo><msub><mi>M</mi><mi>ours</mi></msub><mo>/</mo><msub><mi>M</mi><mi>public</mi></msub><mo>)</mo></mrow></math>, though medians ignore tails. If options already price a binary event (approval vs. rejection), changing approval odds reweights the two branches instead of adding a second jump.</p>
+          <p>An option chain shows wide dispersion around a catalyst date, yet option prices alone cannot separate event odds from the stock price inside each branch. Translating primary filings into numbers therefore follows three concrete steps:</p>
+          <ol>
+            <li><strong>Anchor event odds to base rates and contract dates.</strong> Suppose a manufacturer trades at 100 and its one-year options reflect a 2/3 baseline chance of an on-time plant startup (conditional median 120) versus a 1/3 chance of delay and refinancing stress (conditional median 60). If debt footnotes show a hard cash-coverage test three months before equipment delivery dates disclosed in supplier filings, and regulatory records of comparable plant builds show delays in half of similar projects, the 2:1 on-time odds ratio drops by half to 1:1. Branch probabilities shift from (2/3, 1/3) to (1/2, 1/2) without inventing a second jump.</li>
+            <li><strong>Bound conditional payoffs from accounting math.</strong> If covenant and prospectus terms force new share issuance in the delay branch, per-share dilution lowers that branch's conditional median directly. If post-startup unit economics are unchanged, the on-time branch distribution stays untouched.</li>
+            <li><strong>Abstain when filings cannot separate the branches.</strong> Whenever primary records and historical base rates cannot cleanly separate event odds from conditional payoffs, no subjective probability is guessed. The view stays indeterminate, the stock keeps its unmodified baseline law, and every quantified forecast that does pass is graded out of sample against realized outcomes (<a href="#reliability-mixture">§ 3.2</a> and <a href="#validation-gate">Part VI</a>).</li>
+          </ol>
+        </section>
+
+        <section id="total-covariance">
+          <h3 data-prefix="§ 3.4 · Research &amp; Views">Not Counting Uncertainty Twice<a class="permalink" href="#total-covariance" aria-label="Permalink to Splitting Uncertainty">#</a></h3>
+          <p>Total uncertainty splits into two pieces: everyday noise inside a regime, plus the gap between regimes. Two equal regimes at <math><mo>−</mo><mn>0.10</mn></math> and <math><mo>+</mo><mn>0.10</mn></math> with internal standard deviation <math><mn>0.20</mn></math> already give total variance <math><msup><mn>0.20</mn><mn>2</mn></msup><mo>+</mo><msup><mn>0.10</mn><mn>2</mn></msup><mo>=</mo><mn>0.05</mn></math>. Adding extra spread for doubt between branches wrongly pushes it to <math><mn>0.06</mn></math>.</p>
+          <p>Sector shocks sit above company events. Repeated news articles on the same fact never count as separate signals, and stocks with no view keep their baseline law intact.</p>
+        </section>
+      </section>
+
+      <!-- PART IV -->
+      <section id="part-4">
+        <div class="part-intro">
+          <h2 data-prefix="Part IV">From the Index to the Portfolio<a class="permalink" href="#part-4" aria-label="Permalink to Part IV">#</a></h2>
+          <p>This part builds the exact probability baseline under which Kelly chooses the index when there are no views, shows why standard Black–Litterman breaks under asymmetric crashes, and derives the ceiling on active growth.</p>
+        </div>
+
+        <section id="inverse-kelly">
+          <h3 data-prefix="§ 4.1 · Index to Fund">When Holding the Index Is Already Optimal<a class="permalink" href="#inverse-kelly" aria-label="Permalink to When the Index Wins">#</a></h3>
+          <p>Consider stock-and-cash portfolios with non-negative weights summing to one. Shifting a tiny slice of index <math><mi>b</mi></math> into asset <math><mi>i</mi></math> changes expected log-growth at rate <math><msub><mi>E</mi><mi>P</mi></msub><mrow><mo>[</mo><msub><mi>R</mi><mi>i</mi></msub><mo>/</mo><mi>B</mi><mo>]</mo></mrow><mo>−</mo><mn>1</mn></math>. Because log-growth bends downward, holding <math><mi>b</mi></math> is optimal exactly when <math><msub><mi>E</mi><mi>P</mi></msub><mrow><mo>[</mo><msub><mi>R</mi><mi>i</mi></msub><mo>/</mo><mi>B</mi><mo>]</mo></mrow><mo>≤</mo><mn>1</mn></math> for every asset (with equality for index members). Then no trade raises expected log-growth.</p>
+        </section>
+
+        <section id="prior-pb">
+          <h3 data-prefix="§ 4.2 · Index to Fund">The Benchmark Prior<a class="permalink" href="#prior-pb" aria-label="Permalink to The Benchmark Prior">#</a></h3>
+          <p>We construct the baseline probability law <math><msub><mi>P</mi><mi>B</mi></msub></math> by multiplying each scenario’s option-implied weight <math><mi>Q</mi><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow></math> by how much the index pays in that scenario relative to cash, <math><mi>B</mi><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mo>/</mo><msub><mi>R</mi><mi>f</mi></msub></math>:</p>
+
+          <aside class="proposition">
+            <div class="prop-header">
+              <span>Proposition 2 &middot; Zero Views Reproduce the Index</span>
+              <span class="prop-tag">Inverse Kelly</span>
+            </div>
+            <div class="eq-block">
+              <div class="eq-body">
+                <math display="block">
+                  <mrow>
+                    <mrow><msub><mi>P</mi><mi>B</mi></msub><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow></mrow>
+                    <mo>=</mo>
+                    <mfrac><mrow><mi>B</mi><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow></mrow><msub><mi>R</mi><mi>f</mi></msub></mfrac>
+                    <mspace width="0.16em"/><mrow><mi>Q</mi><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow></mrow>
+                    <mo>.</mo>
+                  </mrow>
+                </math>
+              </div>
+              <span class="eq-num">(5)</span>
+            </div>
+            <p>Assuming the index stays positive, <math><msub><mi>E</mi><mi>Q</mi></msub><mrow><mo>[</mo><mi>B</mi><mo>]</mo></mrow><mo>=</mo><msub><mi>R</mi><mi>f</mi></msub></math> ensures these probabilities sum to one. For every non-negative funded portfolio <math><mi>w</mi></math> (including cash), Jensen’s inequality gives:</p>
+            <div class="eq-block">
+              <div class="eq-body">
+                <math display="block">
+                  <mrow>
+                    <msub><mi>E</mi><msub><mi>P</mi><mi>B</mi></msub></msub>
+                    <mrow>
+                      <mo>[</mo>
+                      <mi>ln</mi><mfrac><msub><mi>W</mi><mi>w</mi></msub><mi>B</mi></mfrac>
+                      <mo>]</mo>
+                    </mrow>
+                    <mo>≤</mo>
+                    <mi>ln</mi><msub><mi>E</mi><msub><mi>P</mi><mi>B</mi></msub></msub>
+                    <mrow><mo>[</mo><mfrac><msub><mi>W</mi><mi>w</mi></msub><mi>B</mi></mfrac><mo>]</mo></mrow>
+                    <mo>=</mo>
+                    <mi>ln</mi>
+                    <mfrac>
+                      <mrow><msub><mi>E</mi><mi>Q</mi></msub><mrow><mo>[</mo><msub><mi>W</mi><mi>w</mi></msub><mo>]</mo></mrow></mrow>
+                      <msub><mi>R</mi><mi>f</mi></msub>
+                    </mfrac>
+                    <mo>=</mo><mn>0</mn>
+                    <mo>.</mo>
+                  </mrow>
+                </math>
+              </div>
+              <span class="eq-num">(6)</span>
+            </div>
+            <p class="prop-proof"><strong>Notes.</strong> Index <math><mi>b</mi></math> hits zero, and cash sits right on the boundary: <math><msub><mi>E</mi><msub><mi>P</mi><mi>B</mi></msub></msub><mrow><mo>[</mo><msub><mi>R</mi><mi>f</mi></msub><mo>/</mo><mi>B</mi><mo>]</mo></mrow><mo>=</mo><mn>1</mn></math>. Wider tail risk pushes <math><msub><mi>E</mi><mi>P</mi></msub><mrow><mo>[</mo><msub><mi>R</mi><mi>f</mi></msub><mo>/</mo><mi>B</mi><mo>]</mo></mrow><mo>&gt;</mo><mn>1</mn></math> and activates cash (§ 5.3). This is a mandate baseline (inheriting option crash premia by construction), never a claim to recover <math><msub><mi>P</mi><mi>true</mi></msub></math> from option prices.</p>
+          </aside>
+
+          <p>Under <math><msub><mi>P</mi><mi>B</mi></msub></math>, scenarios where a stock and the index rise or fall together carry higher weight, so a stock’s implied excess return depends directly on how strongly it moves with the index across market states.</p>
+        </section>
+
+        <section id="bl-vs-kelly">
+          <h3 data-prefix="§ 4.3 · Index to Fund">Why Black–Litterman Breaks Under Asymmetric Crashes<a class="permalink" href="#bl-vs-kelly" aria-label="Permalink to Black-Litterman vs. Kelly">#</a></h3>
+          <p>Black and Litterman (1992) anchored to the market index, but <math><mi>Π</mi><mo>=</mo><mi>λ</mi><mi>Σ</mi><mi>b</mi></math> solves mean–variance. With asymmetric crashes across three states, <math><mn>1</mn><mo>/</mo><mi>B</mi></math> curves sharply in bad times, so no scalar <math><mi>λ</mi></math> makes <math><mi>b</mi></math> Kelly-optimal. Take <math><mi>b</mi><mo>=</mo><msup><mrow><mo>(</mo><mn>0.5</mn><mo>,</mo><mn>0.5</mn><mo>)</mo></mrow><mo>⊤</mo></msup></math> with <math><mi>E</mi><mrow><mo>[</mo><mn>1</mn><mo>/</mo><mi>B</mi><mo>]</mo></mrow><mo>=</mo><mn>1</mn></math>:</p>
+          <div class="table-wrap">
+            <p class="table-caption">Table 4 &middot; Three-State Counterexample: Black–Litterman Holds, Kelly Rejects <math><mi>b</mi></math></p>
+            <table class="mono-table">
+              <thead>
+                <tr>
+                  <th>State</th>
+                  <th class="num">Prob.</th>
+                  <th class="num"><math><msub><mi>X</mi><mn>1</mn></msub></math> (neg. skew)</th>
+                  <th class="num"><math><msub><mi>X</mi><mn>2</mn></msub></math> (pos. skew)</th>
+                  <th class="num"><math><mi>B</mi><mo>=</mo><mfrac><mrow><msub><mi>X</mi><mn>1</mn></msub><mo>+</mo><msub><mi>X</mi><mn>2</mn></msub></mrow><mn>2</mn></mfrac></math></th>
+                  <th class="num"><math><msub><mi>X</mi><mn>1</mn></msub><mo>/</mo><mi>B</mi></math></th>
+                  <th class="num"><math><msub><mi>X</mi><mn>2</mn></msub><mo>/</mo><mi>B</mi></math></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Crash</td>
+                  <td class="num">0.20</td>
+                  <td class="num">0.30</td>
+                  <td class="num">0.70</td>
+                  <td class="num">0.50</td>
+                  <td class="num">0.60</td>
+                  <td class="num">1.40</td>
+                </tr>
+                <tr>
+                  <td>Base</td>
+                  <td class="num">0.40</td>
+                  <td class="num">1.20</td>
+                  <td class="num">0.80</td>
+                  <td class="num">1.00</td>
+                  <td class="num">1.20</td>
+                  <td class="num">0.80</td>
+                </tr>
+                <tr>
+                  <td>Boom</td>
+                  <td class="num">0.40</td>
+                  <td class="num">1.80</td>
+                  <td class="num">2.20</td>
+                  <td class="num">2.00</td>
+                  <td class="num">0.90</td>
+                  <td class="num">1.10</td>
+                </tr>
+                <tr class="summary-row">
+                  <td>Expectation</td>
+                  <td class="num">1.00</td>
+                  <td class="num">1.26</td>
+                  <td class="num">1.34</td>
+                  <td class="num">1.30</td>
+                  <td class="num">0.96</td>
+                  <td class="num">1.04</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="table-note">Cash boundary: <math><mi>E</mi><mrow><mo>[</mo><mn>1</mn><mo>/</mo><mi>B</mi><mo>]</mo></mrow><mo>=</mo><mn>1.000</mn></math>. Mean–variance covariance gives <math><mi>Σ</mi><mi>b</mi><mo>=</mo><msup><mrow><mo>(</mo><mn>0.312</mn><mo>,</mo><mn>0.408</mn><mo>)</mo></mrow><mo>⊤</mo></msup></math>, matching expected excess returns <math><msup><mrow><mo>(</mo><mn>0.26</mn><mo>,</mo><mn>0.34</mn><mo>)</mo></mrow><mo>⊤</mo></msup></math> at risk aversion <math><mi>λ</mi><mo>=</mo><mn>5</mn><mo>/</mo><mn>6</mn></math>.</p>
+          </div>
+          <p>At <math><mi>λ</mi><mo>=</mo><mn>5</mn><mo>/</mo><mn>6</mn></math>, Black–Litterman matches the 50/50 index exactly. Yet Kelly rejects that split because <math><mi>E</mi><mrow><mo>[</mo><msub><mi>X</mi><mn>1</mn></msub><mo>/</mo><mi>B</mi><mo>]</mo></mrow><mo>=</mo><mn>0.96</mn><mo>&lt;</mo><mn>1</mn><mo>&lt;</mo><mn>1.04</mn><mo>=</mo><mi>E</mi><mrow><mo>[</mo><msub><mi>X</mi><mn>2</mn></msub><mo>/</mo><mi>B</mi><mo>]</mo></mrow></math>. Moving money out of crash-prone <math><msub><mi>X</mi><mn>1</mn></msub></math> into <math><msub><mi>X</mi><mn>2</mn></msub></math> raises log-growth from <math><mn>0.1386</mn></math> to <math><mn>0.1553</mn></math> nats at <math><msup><mi>w</mi><mo>*</mo></msup><mo>≈</mo><mrow><mo>(</mo><mn>0</mn><mo>,</mo><mn>0.073</mn><mo>,</mo><mn>0.927</mn><mo>)</mo></mrow></math>. Prior (5) solves this directly.</p>
+        </section>
+
+        <section id="generative-update">
+          <h3 data-prefix="§ 4.4 · Index to Fund">Updating Probabilities Once<a class="permalink" href="#generative-update" aria-label="Permalink to Updating Probabilities">#</a></h3>
+          <p>Start from a baseline law (either <math><msub><mi>P</mi><mi>B</mi></msub></math> for portfolio sizing, or <math><msub><mi>P</mi><mn>0</mn></msub></math> for public scoring). Split that baseline into compatible event branches whose probabilities add back to the unmodified baseline, then apply new research evidence in one step to update branch odds or conditional outcomes.</p>
+          <p>With no new facts, nothing changes and <math><msub><mi>D</mi><mi>KL</mi></msub><mrow><mo>(</mo><msub><mi>P</mi><mi>B</mi></msub><mo stretchy="false">‖</mo><msub><mi>P</mi><mi>B</mi></msub><mo>)</mo></mrow><mo>=</mo><mn>0</mn></math>. Bayes’ rule updates branch odds when evidence likelihoods exist; otherwise minimum-KL updating gives one clean adjustment. Negative views work symmetrically, reducing weight toward zero or cash.</p>
+          <p>Relative odds transfer across baselines: doubling odds sends probability <math><mi>p</mi></math> to <math><mn>2</mn><mi>p</mi><mo>/</mo><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mi>p</mi><mo>)</mo></mrow></math> (<math><mn>1</mn><mo>/</mo><mn>3</mn><mo>→</mo><mn>1</mn><mo>/</mo><mn>2</mn></math>, <math><mn>1</mn><mo>/</mo><mn>2</mn><mo>→</mo><mn>2</mn><mo>/</mo><mn>3</mn></math>), yielding the updated sizing law <math><msub><mi>P</mi><mi>gen</mi></msub></math> from <math><msub><mi>P</mi><mi>B</mi></msub></math> and the updated test forecast <math><msub><mi>P</mi><mi>pred</mi></msub></math> from <math><msub><mi>P</mi><mn>0</mn></msub></math>.</p>
+        </section>
+
+        <section id="kl-projection">
+          <h3 data-prefix="§ 4.5 · Index to Fund">How Much Edge Reaches a Real Portfolio<a class="permalink" href="#kl-projection" aria-label="Permalink to The Information Ceiling">#</a></h3>
+          <aside class="principle">
+            <span class="principle-label">Principle III &middot; The Information Ceiling</span>
+            <p><strong>Information sets a hard upper limit on how much any portfolio can beat the index.</strong> Because the fund holds only stocks and cash, part of a theoretical edge cannot be replicated and stays uncollected.</p>
+          </aside>
+          <p>For any positive portfolio <math><mi>w</mi></math>, define its implied probability law <math><msub><mi>Q</mi><mi>w</mi></msub><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mo>=</mo><mrow><mo>[</mo><msub><mi>W</mi><mi>w</mi></msub><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mo>/</mo><msub><mi>R</mi><mi>f</mi></msub><mo>]</mo></mrow><mspace width="0.12em"/><mi>Q</mi><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow></math>, so that <math><msub><mi>Q</mi><mi>w</mi></msub><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mo>/</mo><msub><mi>P</mi><mi>B</mi></msub><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mo>=</mo><msub><mi>W</mi><mi>w</mi></msub><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mo>/</mo><mi>B</mi><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow></math>. Subtracting two KL divergences yields an exact identity:</p>
+
+          <aside class="proposition">
+            <div class="prop-header">
+              <span>Theorem 1 &middot; The Information Ceiling</span>
+              <span class="prop-tag">Growth Bound &amp; Gap</span>
+            </div>
+            <div class="eq-block">
+              <div class="eq-body">
+                <math display="block">
+                  <mrow>
+                    <msub><mi>E</mi><mi>P</mi></msub>
+                    <mrow>
+                      <mo>[</mo>
+                      <mi>ln</mi><mfrac><msub><mi>W</mi><mi>w</mi></msub><mi>B</mi></mfrac>
+                      <mo>]</mo>
+                    </mrow>
+                    <mo>=</mo>
+                    <msub><mi>D</mi><mi>KL</mi></msub>
+                    <mrow><mo>(</mo><mi>P</mi><mo stretchy="false">‖</mo><msub><mi>P</mi><mi>B</mi></msub><mo>)</mo></mrow>
+                    <mo>−</mo>
+                    <msub><mi>D</mi><mi>KL</mi></msub>
+                    <mrow><mo>(</mo><mi>P</mi><mo stretchy="false">‖</mo><msub><mi>Q</mi><mi>w</mi></msub><mo>)</mo></mrow>
+                    <mo>.</mo>
+                  </mrow>
+                </math>
+              </div>
+              <span class="eq-num">(7)</span>
+            </div>
+            <p class="prop-proof"><strong>Proof.</strong> For every scenario <math><mi>s</mi></math>, <math><mi>ln</mi><mrow><mo>[</mo><mi>P</mi><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mo>/</mo><msub><mi>P</mi><mi>B</mi></msub><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mo>]</mo></mrow><mo>−</mo><mi>ln</mi><mrow><mo>[</mo><mi>P</mi><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mo>/</mo><msub><mi>Q</mi><mi>w</mi></msub><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mo>]</mo></mrow><mo>=</mo><mi>ln</mi><mrow><mo>[</mo><msub><mi>Q</mi><mi>w</mi></msub><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mo>/</mo><msub><mi>P</mi><mi>B</mi></msub><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mo>]</mo></mrow><mo>=</mo><mi>ln</mi><mrow><mo>[</mo><msub><mi>W</mi><mi>w</mi></msub><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mo>/</mo><mi>B</mi><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mo>]</mo></mrow></math>. Averaging under <math><mi>P</mi></math> gives (7).</p>
+            <p>Because <math><msub><mi>D</mi><mi>KL</mi></msub><mrow><mo>(</mo><mi>P</mi><mo stretchy="false">‖</mo><msub><mi>Q</mi><mi>w</mi></msub><mo>)</mo></mrow><mo>≥</mo><mn>0</mn></math>, the full ceiling <math><msub><mi>D</mi><mi>KL</mi></msub><mrow><mo>(</mo><mi>P</mi><mo stretchy="false">‖</mo><msub><mi>P</mi><mi>B</mi></msub><mo>)</mo></mrow></math> is reached only if markets offer a custom payoff proportional to <math><mi>P</mi><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mo>/</mo><mi>Q</mi><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow></math> in every scenario (Soklakov, 2011). Using only stocks and cash, choosing the best portfolio means picking <math><mi>w</mi><mo>∈</mo><mi>𝒜</mi></math> to make the unreachable gap <math><msub><mi>D</mi><mi>KL</mi></msub><mrow><mo>(</mo><mi>P</mi><mo stretchy="false">‖</mo><msub><mi>Q</mi><mi>w</mi></msub><mo>)</mo></mrow></math> as small as possible, which automatically avoids ruin states.</p>
+          </aside>
+
+          <figure class="diagram-fig">
+            <div class="diagram-bar">
+              <span>Figure 1 &middot; The Information Ceiling</span>
+              <span>Ideal Payoff vs. Stocks &amp; Cash <math><mi>𝒜</mi></math></span>
+            </div>
+            <svg class="diagram-svg" viewBox="0 0 680 280" role="img" aria-labelledby="fig1-title fig1-desc">
+              <title id="fig1-title">The information ceiling: forecast P compared with portfolios of stocks and cash</title>
+              <desc id="fig1-desc">Schematic showing updated forecast P above the set of stock-and-cash portfolios Q_w for w in A. The diagonal to passive index baseline P_B represents total KL divergence D_KL(P || P_B); the vertical drop to best stock-and-cash portfolio Q_w* represents the unreachable gap D_KL(P || Q_w*); the segment from Q_w* to P_B represents attainable extra log-growth.</desc>
+              <defs>
+                <marker id="arrow-fg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="currentColor" style="color: var(--fg)"/>
+                </marker>
+                <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="currentColor" style="color: var(--accent)"/>
+                </marker>
+              </defs>
+
+              <!-- Portfolios of stocks and cash -->
+              <path class="manifold-fill" d="M 65 215 Q 255 152 605 208 L 605 234 L 65 234 Z"/>
+              <text class="svg-label" x="82" y="227">Portfolios of stocks and cash  <tspan class="svg-math" font-size="13">&#x1D49C;</tspan> = { <tspan font-style="italic">w</tspan> : <tspan font-style="italic">w</tspan><tspan class="svg-sub" dy="3">i</tspan><tspan dy="-3"> &#x2265; 0, &#x2211; </tspan><tspan font-style="italic">w</tspan><tspan class="svg-sub" dy="3">i</tspan><tspan dy="-3"> = 1 }</tspan></text>
+
+              <!-- Right-angle mark at Q_w* (260, 178) -->
+              <path class="line-aux" d="M 260 163 L 275 163 L 275 178"/>
+
+              <!-- Hypotenuse: P (260, 48) -> P_B (510, 195) -->
+              <line class="line-bound" x1="268" y1="53" x2="500" y2="189" marker-end="url(#arrow-fg)"/>
+
+              <!-- Vertical gap: P (260, 48) -> Q_w* (260, 178) -->
+              <line class="line-proj" x1="260" y1="57" x2="260" y2="168" marker-end="url(#arrow-accent)"/>
+
+              <!-- Attainable growth arc: Q_w* (260,178) -> P_B (510,195) -->
+              <path class="line-gain" d="M 268 178 Q 388 176 501 194"/>
+
+              <!-- Nodes -->
+              <circle class="node-primary" cx="260" cy="48" r="6"/>
+              <circle class="node-accent" cx="260" cy="178" r="6"/>
+              <circle class="node-muted" cx="510" cy="195" r="6"/>
+
+              <!-- Node labels -->
+              <text class="svg-math" x="241" y="35"><tspan font-style="italic">P</tspan></text>
+              <text class="svg-label-strong" x="275" y="45">Updated forecast</text>
+              <text class="svg-label" x="275" y="60">(outside stocks and cash)</text>
+
+              <text class="svg-math-accent" x="197" y="173"><tspan font-style="italic">Q</tspan><tspan class="svg-sub" dy="3" font-style="italic">w*</tspan></text>
+              <text class="svg-label-strong" x="92" y="191">Best stock-and-cash portfolio</text>
+
+              <text class="svg-math" x="524" y="192"><tspan font-style="italic">P</tspan><tspan class="svg-sub" dy="3" font-style="italic">B</tspan><tspan dy="-3"> = </tspan><tspan font-style="italic">Q</tspan><tspan class="svg-sub" dy="3" font-style="italic">b</tspan></text>
+              <text class="svg-label" x="524" y="209">Passive index baseline</text>
+
+              <!-- Segment annotations -->
+              <text class="svg-math-accent" x="128" y="114"><tspan font-style="italic">D</tspan><tspan class="svg-sub" dy="3">KL</tspan><tspan dy="-3">(</tspan><tspan font-style="italic">P</tspan> &#x2016; <tspan font-style="italic">Q</tspan><tspan class="svg-sub" dy="3" font-style="italic">w*</tspan><tspan dy="-3">)</tspan></text>
+              <text class="svg-label" x="116" y="131">Unreachable gap &#x2265; 0</text>
+
+              <text class="svg-math" x="392" y="102"><tspan font-style="italic">D</tspan><tspan class="svg-sub" dy="3">KL</tspan><tspan dy="-3">(</tspan><tspan font-style="italic">P</tspan> &#x2016; <tspan font-style="italic">P</tspan><tspan class="svg-sub" dy="3" font-style="italic">B</tspan><tspan dy="-3">)</tspan></text>
+              <text class="svg-label" x="392" y="118">Information ceiling (ideal W*)</text>
+
+              <text class="svg-math-accent" x="330" y="167"><tspan font-style="italic">E</tspan><tspan class="svg-sub" dy="3" font-style="italic">P</tspan><tspan dy="-3">[ ln(</tspan><tspan font-style="italic">W</tspan><tspan class="svg-sub" dy="3" font-style="italic">w*</tspan><tspan dy="-3"> / </tspan><tspan font-style="italic">B</tspan>) ]</text>
+              <text class="svg-label" x="320" y="202">Attainable extra log-growth</text>
+
+              <!-- Footer identity strip -->
+              <line class="line-aux" x1="28" y1="246" x2="652" y2="246"/>
+              <text class="svg-eq" x="340" y="268" text-anchor="middle"><tspan font-style="italic">E</tspan><tspan class="svg-sub" dy="3" font-style="italic">P</tspan><tspan dy="-3">[ ln(</tspan><tspan font-style="italic">W</tspan><tspan class="svg-sub" dy="3" font-style="italic">w*</tspan><tspan dy="-3"> / </tspan><tspan font-style="italic">B</tspan>) ]  =  <tspan font-style="italic">D</tspan><tspan class="svg-sub" dy="3">KL</tspan><tspan dy="-3">(</tspan><tspan font-style="italic">P</tspan> &#x2016; <tspan font-style="italic">P</tspan><tspan class="svg-sub" dy="3" font-style="italic">B</tspan><tspan dy="-3">)  &#x2212;  </tspan><tspan font-style="italic">D</tspan><tspan class="svg-sub" dy="3">KL</tspan><tspan dy="-3">(</tspan><tspan font-style="italic">P</tspan> &#x2016; <tspan font-style="italic">Q</tspan><tspan class="svg-sub" dy="3" font-style="italic">w*</tspan><tspan dy="-3">)</tspan></text>
+            </svg>
+            <figcaption>Fig. 1 — The information ceiling (subscript <math><mi>w</mi><mo>*</mo></math> marks the best stock-and-cash weights <math><msup><mi>w</mi><mo>*</mo></msup><mo>∈</mo><mi>𝒜</mi></math>). Total divergence in nats bounds how much any portfolio can beat the index whenever the ideal payoff cannot be built from shares and cash alone. If <math><mi>P</mi></math> assigns positive odds to a scenario that <math><msub><mi>P</mi><mi>B</mi></msub></math> calls impossible, the baseline model must be revised before applying (7).</figcaption>
+          </figure>
+        </section>
+
+        <section id="horizon-mapping">
+          <h3 data-prefix="§ 4.6 · Index to Fund">Comparing Views with Different Timelines<a class="permalink" href="#horizon-mapping" aria-label="Permalink to Different Timelines">#</a></h3>
+          <p>Portfolio weights are compared on one shared date <math><mi>H</mi></math>, while each business thesis keeps its own timeline <math><mi>T</mi></math>. You cannot simply add a one-quarter earnings view and a three-year balance-sheet view without stating how each maps onto <math><mi>H</mi></math>:</p>
+          <div class="table-wrap">
+            <p class="table-caption">Table 5 &middot; Mapping Thesis Dates <math><mi>T</mi></math> to Decision Horizon <math><mi>H</mi></math></p>
+            <table class="mono-table">
+              <thead>
+                <tr>
+                  <th>Thesis Timing</th>
+                  <th>How It Maps to <math><mi>H</mi></math></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Slowly compounding view</strong></td>
+                  <td>For <math><mi>H</mi><mo>&lt;</mo><mi>T</mi></math>, scaling by <math><mi>H</mi><mo>/</mo><mi>T</mi></math> works only if value accrues linearly</td>
+                </tr>
+                <tr>
+                  <td><strong>Event before <math><mi>H</mi></math></strong></td>
+                  <td>Model the outcome at the event, then carry wealth forward to <math><mi>H</mi></math></td>
+                </tr>
+                <tr>
+                  <td><strong>Event after <math><mi>H</mi></math></strong></td>
+                  <td>State how prices at <math><mi>H</mi></math> will anticipate it; otherwise assign no short-term shift</td>
+                </tr>
+                <tr>
+                  <td><strong>Uncertain date</strong></td>
+                  <td>Give an arrival-time law; a constant arrival rate must be checked, not assumed</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p>The textbook covariance formula assumes constant, uncorrelated price steps and does not fix mismatched valuation dates; multi-horizon mapping remains an explicit approximation stress-tested in § 6.1.</p>
+        </section>
+      </section>
+
+      <!-- PART V -->
+      <section id="part-5">
+        <div class="part-intro">
+          <h2 data-prefix="Part V">Position Sizing, Costs &amp; Patience<a class="permalink" href="#part-5" aria-label="Permalink to Part V">#</a></h2>
+          <p>Target weights before costs are only a compass. This part shows how portfolio weights are chosen, why rising uncertainty shifts money to cash, how trading costs and taxes favor patience, and why mechanical stop-losses are rejected.</p>
+        </div>
+
+        <section id="simplex-sizing">
+          <h3 data-prefix="§ 5.1 · Portfolio &amp; Exits">Choosing Weights with Kelly<a class="permalink" href="#simplex-sizing" aria-label="Permalink to Choosing Weights">#</a></h3>
+          <p>Before trading costs, the strategy picks the stock-and-cash weights inside <math><mi>𝒜</mi><mo>=</mo><mrow><mo>{</mo><mi>w</mi><mo>:</mo><msub><mi>w</mi><mi>i</mi></msub><mo>≥</mo><mn>0</mn><mo>,</mo><msubsup><mo>∑</mo><mrow><mi>i</mi><mo>=</mo><mn>0</mn></mrow><mi>N</mi></msubsup><msub><mi>w</mi><mi>i</mi></msub><mo>=</mo><mn>1</mn><mo>}</mo></mrow></math> that maximize expected log-wealth:</p>
+          <div class="eq-block">
+            <div class="eq-body">
+              <math display="block">
+                <mrow>
+                  <msup><mi>w</mi><mo>*</mo></msup>
+                  <mo>∈</mo>
+                  <munder><mi>arg max</mi><mrow><mi>w</mi><mo>∈</mo><mi>𝒜</mi></mrow></munder>
+                  <mspace width="0.2em"/>
+                  <msub><mi>E</mi><mi>P</mi></msub>
+                  <mrow><mo>[</mo><mi>ln</mi><msub><mi>W</mi><mi>w</mi></msub><mo>]</mo></mrow>
+                  <mo>.</mo>
+                </mrow>
+              </math>
+            </div>
+            <span class="eq-num">(8)</span>
+          </div>
+          <p>Because logarithmic growth is concave wherever wealth stays positive, this problem has one global peak and automatically avoids ruin. Subtracting <math><msub><mi>E</mi><mi>P</mi></msub><mrow><mo>[</mo><mi>ln</mi><mi>B</mi><mo>]</mo></mrow></math> measures growth relative to the index without changing <math><msup><mi>w</mi><mo>*</mo></msup></math>; all constraints live inside <math><mi>𝒜</mi></math>.</p>
+        </section>
+
+        <section id="scenario-calibration">
+          <h3 data-prefix="§ 5.2 · Portfolio &amp; Exits">Keeping Simulated Scenarios Honest<a class="permalink" href="#scenario-calibration" aria-label="Permalink to Honest Scenarios">#</a></h3>
+          <p>Random simulation draws rarely match every stock’s forward price exactly, and Kelly can mistake that tiny sampling noise for an investment edge. So every simulated scenario at horizon <math><mi>H</mi></math> receives calibrated probability weights that match every stock’s forward price simultaneously before forming <math><msub><mi>P</mi><mi>B</mi></msub></math>.</p>
+          <p>We choose the calibrated weights closest in KL divergence to the raw sample, then re-check option quotes. Rare regimes are sampled directly at their own weights instead of inflating lucky outlier draws.</p>
+        </section>
+
+        <section id="active-cash">
+          <h3 data-prefix="§ 5.3 · Portfolio &amp; Exits">Why Higher Uncertainty Moves Money to Cash<a class="permalink" href="#active-cash" aria-label="Permalink to Cash and Uncertainty">#</a></h3>
+          <aside class="principle">
+            <span class="principle-label">Principle IV &middot; Cash Responds to Tail Risk</span>
+            <p><strong>Wider uncertainty moves capital into risk-free cash even when the average expected return does not change at all.</strong> Cash is an active position priced by <math><msub><mi>E</mi><mi>P</mi></msub><mrow><mo>[</mo><msub><mi>R</mi><mi>f</mi></msub><mo>/</mo><msub><mi>W</mi><mi>w</mi></msub><mo>]</mo></mrow></math>, not leftover money.</p>
+          </aside>
+          <p>Consider a one-stock index with three possible returns in cash units: <math><mn>0.6</mn></math>, <math><mn>1.1</mn></math>, and <math><mn>1.6</mn></math>. Suppose new research leaves the mean unchanged at <math><mn>1.100</mn></math> but shifts probability from the middle into both extremes:</p>
+          <div class="table-wrap">
+            <p class="table-caption">Table 6 &middot; Three-State Active Cash Example &amp; Projection Check</p>
+            <table class="mono-table">
+              <thead>
+                <tr>
+                  <th class="num">Gross Return <math><mi>X</mi></math></th>
+                  <th class="num">Pricing <math><mi>Q</mi></math></th>
+                  <th class="num">Prior <math><msub><mi>P</mi><mi>B</mi></msub><mo>=</mo><mi>X</mi><mi>Q</mi></math></th>
+                  <th class="num">Post-View <math><mi>P</mi></math></th>
+                  <th class="num">Ideal <math><msup><mi>W</mi><mo>*</mo></msup><mo>/</mo><mi>B</mi></math></th>
+                  <th class="num">Projected <math><msub><mi>Q</mi><msup><mi>w</mi><mo>*</mo></msup></msub></math></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="num">0.6</td>
+                  <td class="num">0.320</td>
+                  <td class="num">0.192</td>
+                  <td class="num">0.300</td>
+                  <td class="num">1.5625</td>
+                  <td class="num">0.2326</td>
+                </tr>
+                <tr>
+                  <td class="num">1.1</td>
+                  <td class="num">0.560</td>
+                  <td class="num">0.616</td>
+                  <td class="num">0.400</td>
+                  <td class="num">0.6494</td>
+                  <td class="num">0.5983</td>
+                </tr>
+                <tr>
+                  <td class="num">1.6</td>
+                  <td class="num">0.120</td>
+                  <td class="num">0.192</td>
+                  <td class="num">0.300</td>
+                  <td class="num">1.5625</td>
+                  <td class="num">0.1692</td>
+                </tr>
+                <tr class="summary-row">
+                  <td class="num">Mean <math><mi>E</mi><mrow><mo>[</mo><mi>X</mi><mo>]</mo></mrow></math></td>
+                  <td class="num">1.000</td>
+                  <td class="num">1.100</td>
+                  <td class="num">1.100</td>
+                  <td class="num">&mdash;</td>
+                  <td class="num">sum = 1.000</td>
+                </tr>
+              </tbody>
+            </table>
+            <p class="table-note">At 100% stocks, the slope of expected log-growth drops from <math><mn>0</mn></math> under <math><msub><mi>P</mi><mi>B</mi></msub></math> to <math><mn>1</mn><mo>−</mo><msub><mi>E</mi><mi>P</mi></msub><mrow><mo>[</mo><mn>1</mn><mo>/</mo><mi>X</mi><mo>]</mo></mrow><mo>≈</mo><mo>−</mo><mn>0.0511</mn><mo>&lt;</mo><mn>0</mn></math>, pulling weight out of stocks into cash. Column <math><msub><mi>Q</mi><msup><mi>w</mi><mo>*</mo></msup></msub></math> is rounded to four decimals (exact sum equals <math><mn>1</mn></math>).</p>
+          </div>
+          <p>Even with the exact same average return, optimal stock exposure falls from 100% to 68.3%, putting 31.7% into risk-free cash. Theorem 1 checks out numerically: total divergence is <math><mn>0.0951</mn></math> nats, stocks-plus-cash captures <math><mn>0.0079</mn></math> nats at <math><msup><mi>f</mi><mo>*</mo></msup><mo>=</mo><mn>0.6831</mn></math>, and <math><mn>0.0872</mn></math> nats remain unreachable (<math><mn>0.0951</mn><mo>−</mo><mn>0.0872</mn><mo>=</mo><mn>0.0079</mn></math>).</p>
+        </section>
+
+        <section id="activation-barrier">
+          <h3 data-prefix="§ 5.4 · Portfolio &amp; Exits">Trading Only When Gains Beat Costs<a class="permalink" href="#activation-barrier" aria-label="Permalink to Trading Costs">#</a></h3>
+          <p>Every trade starts from the current holdings <math><mi>h</mi></math>. Let <math><msub><mi>V</mi><mi>H</mi></msub><mrow><mo>(</mo><mi>w</mi><mo stretchy="false">∣</mo><mi>h</mi><mo>)</mo></mrow></math> be ending wealth after switching to <math><mi>w</mi></math> net of all costs, and <math><msub><mi>V</mi><mi>H</mi></msub><mrow><mo>(</mo><mi>h</mi><mo stretchy="false">∣</mo><mi>h</mi><mo>)</mo></mrow></math> be ending wealth from doing nothing. A trade executes only when:</p>
+          <div class="eq-block">
+            <div class="eq-body">
+              <math display="block">
+                <mrow>
+                  <mrow><mi>Δ</mi><mi>g</mi><mrow><mo>(</mo><mi>w</mi><mo stretchy="false">∣</mo><mi>h</mi><mo>)</mo></mrow></mrow>
+                  <mo>=</mo>
+                  <msub><mi>E</mi><mi>P</mi></msub>
+                  <mrow>
+                    <mo>[</mo>
+                    <mi>ln</mi>
+                    <mfrac>
+                      <mrow><msub><mi>V</mi><mi>H</mi></msub><mrow><mo>(</mo><mi>w</mi><mo stretchy="false">∣</mo><mi>h</mi><mo>)</mo></mrow></mrow>
+                      <mrow><msub><mi>V</mi><mi>H</mi></msub><mrow><mo>(</mo><mi>h</mi><mo stretchy="false">∣</mo><mi>h</mi><mo>)</mo></mrow></mrow>
+                    </mfrac>
+                    <mo>]</mo>
+                  </mrow>
+                  <mo>&gt;</mo><mn>0</mn>
+                  <mo>.</mo>
+                </mrow>
+              </math>
+            </div>
+            <span class="eq-num">(9)</span>
+          </div>
+          <p>A sure upfront fee <math><mi>k</mi></math> costs <math><mo>−</mo><mi>ln</mi><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>k</mi><mo>)</mo></mrow></math> nats; outcome-dependent costs enter each scenario directly. Costs include spreads, commissions, realized taxes, and price impact in thinly traded shares. Even after a thesis ends, waiting can still beat paying friction.</p>
+        </section>
+
+        <section id="tax-deferral">
+          <h3 data-prefix="§ 5.5 · Portfolio &amp; Exits">Taxes &amp; the Value of Waiting<a class="permalink" href="#tax-deferral" aria-label="Permalink to Taxes and Waiting">#</a></h3>
+          <p>Taxes can undo much of what portfolio theory promises. Shannon lectured on maximizing the logarithm of wealth, the same goal used in § 5.1, yet warned that capital-gains tax defeats much of it in practice. Frequent trading pays that tax on one gain after another; a good company held for decades can defer it for just as long.</p>
+          <p>Selling a winner early triggers capital-gains tax today instead of letting that tax keep compounding. Holding an unrealized gain keeps deferred tax invested, creating a real switching cost any new idea must beat.</p>
+          <p>Exact post-tax wealth inside (9) captures tax compounding directly. Because that tax barrier is bounded, it blocks minor turnover without locking capital into a deteriorating thesis. Where rules allow, selling highest-cost lots first (HIFO) or using expiring losses cuts tax drag further.</p>
+        </section>
+
+        <section id="stop-loss-rejection">
+          <h3 data-prefix="§ 5.6 · Portfolio &amp; Exits">Why Stop-Losses Are Rejected<a class="permalink" href="#stop-loss-rejection" aria-label="Permalink to Why No Stop-Losses">#</a></h3>
+          <p>A falling price alone never tells us whether a business is broken. Automatic selling pays friction, forfeits tax deferral, and exits good companies when expected returns may have risen.</p>
+          <aside class="principle">
+            <span class="principle-label">Principle V &middot; Fundamental Exits Only</span>
+            <p><strong>Every sale requires fresh fundamental evidence, never a price trigger.</strong> Single-date textbook theorems do not settle path-dependent exits once costs and changing facts exist. A price drop alone does not break a thesis, and every sale must beat holding or buying after all costs under (9).</p>
+          </aside>
+        </section>
+
+        <section id="instrument-boundaries">
+          <h3 data-prefix="§ 5.7 · Portfolio &amp; Exits">No Debt, No Shorting, No Option Bets<a class="permalink" href="#instrument-boundaries" aria-label="Permalink to Portfolio Limits">#</a></h3>
+          <p>The fund holds only paid-for shares and risk-free cash. It never borrows money, shorts stocks, or sells uncovered options, avoiding ruin risk that breaks compounding. Options only measure market expectations (§ 1.5). Evaluating a traded option separately would require full option pricing, never a flipped stock return.</p>
+        </section>
+      </section>
+
+      <!-- PART VI -->
+      <section id="part-6">
+        <div class="part-intro">
+          <h2 data-prefix="Part VI">Testing the Strategy &amp; References<a class="permalink" href="#part-6" aria-label="Permalink to Part VI">#</a></h2>
+          <p>Here are the four ongoing empirical checks that govern the live book and gate every model upgrade, alongside out-of-sample scoring rules, open research questions, symbols, and sources.</p>
+        </div>
+
+        <section id="validation-gate">
+          <h3 data-prefix="§ 6.1 · Validation &amp; Reference">Four Ongoing Empirical Tests<a class="permalink" href="#validation-gate" aria-label="Permalink to Four Tests">#</a></h3>
+          <p>Across the live book and before any model revision earns full sizing weight, real data must answer four questions:</p>
+          <ol>
+            <li><strong>Does zero-view sizing match the index?</strong> With live option curves, dividends, correlations, and calibrated scenarios, having no views must produce <math><mi>P</mi><mo>=</mo><msub><mi>P</mi><mi>B</mi></msub></math>, zero KL divergence, and exact weights <math><msup><mi>w</mi><mo>*</mo></msup><mo>=</mo><mi>b</mi></math>.</li>
+            <li><strong>Do forecasts beat public data out of sample?</strong> Forecasts, horizons, and public baselines are timestamped before outcomes happen, keeping clean prospective tests separate from historical reconstructions.</li>
+            <li><strong>How much edge survives costs and fragile assumptions?</strong> The evaluation tracks raw <math><msub><mi>D</mi><mi>KL</mi></msub><mrow><mo>(</mo><mi>P</mi><mo stretchy="false">‖</mo><msub><mi>P</mi><mi>B</mi></msub><mo>)</mo></mrow></math>, attainable portfolio growth (7), and net after-cost gain (9), stress-testing correlations, tails, and timing assumptions.</li>
+            <li><strong>What survives in realized wealth?</strong> Realized net growth, return per unit of volatility, turnover, and drawdowns are audited continuously against the internal mandate index, the same sizing process with zero active views, and a counterfactual passive Nasdaq ETF receiving the exact same cash inflows and outflows on the exact same dates.</li>
+          </ol>
+        </section>
+
+        <section id="scoring-rules">
+          <h3 data-prefix="§ 6.2 · Validation &amp; Reference">Grading Forecasts Out of Sample<a class="permalink" href="#scoring-rules" aria-label="Permalink to Grading Forecasts">#</a></h3>
+          <p>Logarithmic scoring grades the whole predicted probability curve, punishing overconfidence harshly when a rare crash hits. On the realized vector of stock outcomes <math><mi>y</mi></math> at horizon <math><mi>H</mi></math>, we record log-score gains against both baselines:</p>
+          <div class="eq-block">
+            <div class="eq-body">
+              <math display="block">
+                <mrow>
+                  <mrow><msub><mi>ℓ</mi><mi>B</mi></msub><mrow><mo>(</mo><mi>y</mi><mo>)</mo></mrow></mrow>
+                  <mo>=</mo>
+                  <mi>ln</mi>
+                  <mfrac>
+                    <mrow><msub><mi>p</mi><mi>gen</mi></msub><mrow><mo>(</mo><mi>y</mi><mo>)</mo></mrow></mrow>
+                    <mrow><msub><mi>p</mi><mi>B</mi></msub><mrow><mo>(</mo><mi>y</mi><mo>)</mo></mrow></mrow>
+                  </mfrac>
+                  <mo>,</mo><mspace width="1.2em"/>
+                  <mrow><msub><mi>ℓ</mi><mn>0</mn></msub><mrow><mo>(</mo><mi>y</mi><mo>)</mo></mrow></mrow>
+                  <mo>=</mo>
+                  <mi>ln</mi>
+                  <mfrac>
+                    <mrow><msub><mi>p</mi><mi>pred</mi></msub><mrow><mo>(</mo><mi>y</mi><mo>)</mo></mrow></mrow>
+                    <mrow><msub><mi>p</mi><mn>0</mn></msub><mrow><mo>(</mo><mi>y</mi><mo>)</mo></mrow></mrow>
+                  </mfrac>
+                  <mo>.</mo>
+                </mrow>
+              </math>
+            </div>
+            <span class="eq-num">(10)</span>
+          </div>
+          <p>Because the log score is a proper scoring rule (Gneiting and Raftery, 2007), its long-run average is maximized only when a forecast matches true probabilities, and the same score tests whether blending with <math><mi>c</mi><mo>&lt;</mo><mn>1</mn></math> in (4) helps out of sample.</p>
+          <p>Positive average <math><msub><mi>ℓ</mi><mn>0</mn></msub></math> signals better probability forecasts than public data, though financial value still depends on available assets (Barron and Cover, 1988). We pair log scores with quantile calibration checks and sequential tests that handle overlapping horizons cleanly.</p>
+        </section>
+
+        <section id="open-questions">
+          <h3 data-prefix="§ 6.3 · Validation &amp; Reference">Open Questions<a class="permalink" href="#open-questions" aria-label="Permalink to Open Questions">#</a></h3>
+          <p>Four areas stay open for empirical measurement or fixed as permanent rules:</p>
+          <ul>
+            <li><strong>Exact tax lots vs. flat rates:</strong> Measuring how much lot-level HIFO tracking and expiring losses improve on flat tax approximations inside (9).</li>
+            <li><strong>Zero leverage:</strong> Staying debt-free is a permanent rule that protects long-term ownership from forced margin sales.</li>
+            <li><strong>Richer correlation models:</strong> Testing whether sector or regime-switching copulas beat the Gaussian baseline out of sample.</li>
+            <li><strong>Price dynamics before <math><mi>H</mi></math>:</strong> Checking how early market prices reflect multi-quarter catalysts on executable historical price paths.</li>
+          </ul>
+        </section>
+
+        <section id="glossary">
+          <h3 data-prefix="§ 6.4 · Validation &amp; Reference">Symbols<a class="permalink" href="#glossary" aria-label="Permalink to Symbols">#</a></h3>
+          <div class="table-wrap">
+            <p class="table-caption">Table 7 &middot; Summary of Symbols</p>
+            <table class="mono-table">
+              <thead>
+                <tr>
+                  <th>Symbol</th>
+                  <th>Meaning</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td class="sym"><math><mi>H</mi><mo>,</mo><mi>T</mi></math></td><td>Decision horizon and thesis horizon</td></tr>
+                <tr><td class="sym"><math><mi>D</mi><mrow><mo>(</mo><mn>0</mn><mo>,</mo><mi>H</mi><mo>)</mo></mrow><mo>,</mo><msub><mi>R</mi><mi>f</mi></msub></math></td><td>Discount factor and certain risk-free gross return at <math><mi>H</mi></math></td></tr>
+                <tr><td class="sym"><math><msub><mi>R</mi><mi>i</mi></msub><mo>,</mo><msub><mi>X</mi><mi>i</mi></msub></math></td><td>Gross total return of asset <math><mi>i</mi></math> and its cash-unit ratio <math><msub><mi>R</mi><mi>i</mi></msub><mo>/</mo><msub><mi>R</mi><mi>f</mi></msub></math></td></tr>
+                <tr><td class="sym"><math><mi>b</mi><mo>,</mo><mi>B</mi></math></td><td>Cap-weighted benchmark weights and gross index return</td></tr>
+                <tr><td class="sym"><math><mi>w</mi><mo>,</mo><msub><mi>W</mi><mi>w</mi></msub><mo>,</mo><mi>𝒜</mi></math></td><td>Debt-free stock-and-cash weights in <math><mi>𝒜</mi></math> and gross portfolio return</td></tr>
+                <tr><td class="sym"><math><mi>Q</mi><mo>,</mo><msub><mi>Q</mi><mi>w</mi></msub></math></td><td>Option pricing law at <math><mi>H</mi></math> and portfolio law <math><mrow><mo>[</mo><msub><mi>W</mi><mi>w</mi></msub><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mo>/</mo><msub><mi>R</mi><mi>f</mi></msub><mo>]</mo></mrow><mspace width="0.12em"/><mi>Q</mi><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow></math></td></tr>
+                <tr><td class="sym"><math><msub><mi>P</mi><mi>B</mi></msub></math></td><td>Benchmark prior <math><mrow><mo>[</mo><mi>B</mi><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mo>/</mo><msub><mi>R</mi><mi>f</mi></msub><mo>]</mo></mrow><mspace width="0.12em"/><mi>Q</mi><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow></math> making index <math><mi>b</mi></math> Kelly-optimal</td></tr>
+                <tr><td class="sym"><math><msub><mi>P</mi><mn>0</mn></msub><mo>,</mo><msub><mi>P</mi><mi>true</mi></msub></math></td><td>Public-data baseline forecast and unknown real-world probability law</td></tr>
+                <tr><td class="sym"><math><msub><mi>P</mi><mi>gen</mi></msub><mo>,</mo><msub><mi>P</mi><mi>pred</mi></msub></math></td><td>Updated sizing forecast (from <math><msub><mi>P</mi><mi>B</mi></msub></math>) and updated test forecast (from <math><msub><mi>P</mi><mn>0</mn></msub></math>)</td></tr>
+                <tr><td class="sym"><math><mi>c</mi><mo>,</mo><msub><mi>P</mi><mi>c</mi></msub><mo>,</mo><mi>P</mi></math></td><td>Track-record weight, blended law, and final decision law</td></tr>
+                <tr><td class="sym"><math><msub><mi>D</mi><mi>KL</mi></msub><mo>,</mo><msub><mi>ℓ</mi><mi>B</mi></msub><mo>,</mo><msub><mi>ℓ</mi><mn>0</mn></msub></math></td><td>KL divergence (nats) and realized log-score gains against <math><msub><mi>P</mi><mi>B</mi></msub></math> and <math><msub><mi>P</mi><mn>0</mn></msub></math></td></tr>
+                <tr><td class="sym"><math><mi>h</mi><mo>,</mo><msub><mi>V</mi><mi>H</mi></msub><mo>,</mo><mi>Δ</mi><mi>g</mi></math></td><td>Current holdings, after-cost ending wealth, and net log-growth gain over holding</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="references">
+          <h3 data-prefix="§ 6.5 · Validation &amp; Reference">References<a class="permalink" href="#references" aria-label="Permalink to References">#</a></h3>
+          <ol class="refs">
+            <li><strong>Graham, B. (1949).</strong> <em>The Intelligent Investor</em> (and with D. L. Dodd, <em>Security Analysis</em>, 1934). Harper &amp; Brothers.</li>
+            <li><strong>Kelly, J. L., Jr. (1956).</strong> A new interpretation of information rate. <em>Bell System Technical Journal</em>, 35(4), 917–926. <a href="https://archive.org/details/bstj35-4-917" rel="noopener noreferrer">Internet Archive</a></li>
+            <li><strong>Samuelson, P. A. (1974).</strong> Challenge to judgment. <em>The Journal of Portfolio Management</em>, 1(1), 17–19. <a href="https://doi.org/10.3905/jpm.1974.408496" rel="noopener noreferrer">DOI</a></li>
+            <li><strong>Breeden, D. T., &amp; Litzenberger, R. H. (1978).</strong> Prices of state-contingent claims implicit in option prices. <em>The Journal of Business</em>, 51(4), 621–651. <a href="https://www.gsb.stanford.edu/faculty-research/working-papers/prices-state-contingent-claims-implicit-option-prices" rel="noopener noreferrer">Stanford GSB</a></li>
+            <li><strong>Liversidge, A. (1987).</strong> Interview with Claude Shannon. <em>Omni</em>, August. Reprinted as “Profile of Claude Shannon” in N. J. A. Sloane &amp; A. D. Wyner (Eds.), <em>Claude Elwood Shannon: Collected Papers</em>, IEEE Press, 1993. <a href="https://gwern.net/doc/cs/algorithm/information/1987-liversidge.pdf" rel="noopener noreferrer">PDF</a></li>
+            <li><strong>Barron, A. R., &amp; Cover, T. M. (1988).</strong> A bound on the financial value of information. <em>IEEE Transactions on Information Theory</em>, 34(5), 1097–1100. <a href="https://www-isl.stanford.edu/~cover/papers/barron_cover_88.pdf" rel="noopener noreferrer">PDF</a></li>
+            <li><strong>Black, F., &amp; Litterman, R. (1992).</strong> Global portfolio optimization. <em>Financial Analysts Journal</em>, 48(5), 28–43. <a href="https://rpc.cfainstitute.org/research/financial-analysts-journal/1992/faj-v48-n5-28" rel="noopener noreferrer">CFA Institute</a></li>
+            <li><strong>Gneiting, T., &amp; Raftery, A. E. (2007).</strong> Strictly proper scoring rules, prediction, and estimation. <em>Journal of the American Statistical Association</em>, 102(477), 359–378. <a href="https://sites.stat.washington.edu/raftery/Research/PDF/Gneiting2007jasa.pdf" rel="noopener noreferrer">PDF</a></li>
+            <li><strong>Soklakov, A. N. (2011).</strong> Learning, investments and derivatives. <em>arXiv preprint</em> arXiv:1106.2882. <a href="https://arxiv.org/abs/1106.2882" rel="noopener noreferrer">arXiv</a></li>
+            <li><strong>Borovička, J., Hansen, L. P., &amp; Scheinkman, J. A. (2016).</strong> Misspecified recovery. <em>The Journal of Finance</em>, 71(6), 2493–2544. <a href="https://www.nber.org/system/files/working_papers/w20209/w20209.pdf" rel="noopener noreferrer">NBER WP 20209</a></li>
+          </ol>
+        </section>
+
+        <section id="notice">
+          <h3 data-prefix="§ 6.6 · Validation &amp; Reference">Notice<a class="permalink" href="#notice" aria-label="Permalink to Notice">#</a></h3>
+          <p>This monograph is a public research showcase for a live, private proprietary fund managed by Mario Alemi and closed to external investors. Live portfolio returns are kept private; readers interested in research or performance discussion may reach out via <a href="https://www.marioalemi.com" rel="noopener">marioalemi.com</a>. Nothing here constitutes investment advice or an offer, solicitation, or recommendation for any security or fund interest, nor any claim of public fund registration, regulatory authorization, external assets under management, or audited performance. Tables 4 and 6 are stylized examples, not trading results. Public equity investing carries risk of substantial or total loss.</p>
+        </section>
+      </section>
+
+      <footer class="colophon">
+        <p>Mario Alemi &middot; A New Index</p>
+        <p>Proprietary investment strategy, closed to external investors. Information and research documentation only; not an offer or solicitation.</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/main.js" defer></script>
+</body>
+</html>
